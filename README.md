@@ -1,4 +1,4 @@
-# Observatoire citoyen — Data center Data4 PAR3, Nozay
+# Nozay Nature Environnement — prototype local
 
 Prototype indépendant d'information citoyenne sur le campus de data centers Data4 PAR3
 (ancien site Nokia, route de Villejust, Nozay 91620). Initiative citoyenne indépendante, réalisée à partir
