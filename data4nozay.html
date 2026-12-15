@@ -509,6 +509,26 @@ footer .wrap{text-align:center}footer p{margin-left:auto;margin-right:auto;max-w
 .hx-sheet:active{opacity:.85}.hx-sheet:focus-visible{outline:3px solid #e3ad3c;outline-offset:4px}
 @media(max-width:900px){.hx-media.hx-tracts{aspect-ratio:auto;width:100%;height:min(118vw,560px)}}
 @media(prefers-reduced-motion:reduce){.hx-sheet{transition:none}}
+.hx-also{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#dfe8d8;font-size:14px;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .2s}
+.hx-also b{color:#fff}.hx-also:hover{background:rgba(255,255,255,.15);transform:translateY(-1px)}.hx-also:active{transform:scale(.97)}.hx-also:focus-visible{outline:3px solid #e3ad3c;outline-offset:2px}
+.thbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 16px}
+.thl{grid-column:1/-1;font:800 12.5px/1 "Nunito",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.thbar button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);color:var(--ink);cursor:pointer;font:inherit;
+ box-shadow:0 1px 2px rgba(31,77,43,.06),0 6px 16px -10px rgba(31,77,43,.3);transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .2s,background-color .2s,color .2s}
+.thbar button span{font-size:24px;line-height:1}.thbar button b{font:800 15.5px/1.2 "Nunito",sans-serif}.thbar button small{font-size:12.5px;color:var(--mute)}
+.thbar button:hover{border-color:#3d7a2a;transform:translateY(-2px)}.thbar button:active{transform:scale(.97)}.thbar button:focus-visible{outline:3px solid #e3ad3c;outline-offset:2px}
+.thbar button[aria-pressed=true]{background:#1f4d2b;border-color:#1f4d2b;color:#fff}.thbar button[aria-pressed=true] small{color:#cfe0c4}
+@media(max-width:760px){.thbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th-on .ring{display:none!important}
+.card .impact[hidden],#plain[hidden],#pro[hidden],#nz[hidden],#op[hidden],.row[hidden]{display:none!important}
+.thres{display:grid;gap:12px;margin-top:8px}.thres[hidden]{display:none}.thres p{margin:0}
+.th-top{display:flex;gap:14px;align-items:center}.th-ic{font-size:36px;line-height:1}
+.th-k{display:block;font:700 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.th-lv{font:900 26px/1.15 "Nunito",sans-serif;color:#1f4d2b}
+.th-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.th-meter i{height:10px;border-radius:5px}
+.th-note{background:var(--panel);padding:12px 14px;border-radius:12px;font-size:14.5px}
+.th-ask{border-left:4px solid #3d7a2a;padding-left:12px;font-size:14.5px}.th-ask a{color:#1f4d2b;font-weight:700}
+.th-warn{font-size:12.5px;color:var(--mute)}
 .hx-snd:hover,.hx-yt:hover{transform:translateY(-1px)}.hx-snd:active,.hx-yt:active{transform:scale(.95)}
 .hx-snd:focus-visible,.hx-yt:focus-visible{outline:3px solid #e3ad3c;outline-offset:2px}
 .hx-snd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hx-snd svg path:first-child{fill:currentColor}
@@ -885,16 +905,17 @@ h1,h2,h3{font-weight:900;color:#1f4d2b}.d4hero h1,.d4hero h2{color:inherit}
 <a class="brand" href="index.html" aria-label="Nozay Nature Environnement, accueil"><span class="nne-logo"><img src="brand_assets/logo-hd.png" alt="Logo Nozay Nature Environnement"></span><span><b>Nozay Nature Environnement</b><small>Projet Data Centers</small></span></a>
 <button type="button" class="menu-btn" id="menubtn" aria-expanded="false" aria-controls="menu"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
 <div class="menu" id="menu"><a class="backhome" href="index.html">← Association</a><a href="#ecarts">Nos inquiétudes</a><a href="#questions">Questions</a><a href="#avancement">Avancement</a><a href="#projet">Chiffres</a><a href="#retombees">Promesses</a><a href="index.html#actus">Actualités</a></div>
-<a class="cta-y" href="#bruit">Simuler le bruit</a>
+<a class="cta-y" href="#bruit">Simuler l'impact</a>
 </div></nav>
 <div class="annonce" id="annonce" hidden></div>
 </header>
 
 <section class="d4hero" id="top">
 <div class="hx-text"><div class="hx-in"><div class="eyebrow rv"><svg viewBox="0 0 46 30" aria-hidden="true"><g fill="#c8641e"><rect x="0" y="11" width="5" height="8"/><rect x="8" y="5" width="5" height="20"/><rect x="16" y="0" width="5" height="30"/></g><rect x="24" y="7" width="5" height="16" fill="#e3ad3c"/><rect x="32" y="11" width="5" height="8" fill="#fff"/><rect x="40" y="13" width="5" height="4" fill="#5b6b5f"/></svg>Nozay Nature Environnement · Nozay 91620</div>
-<h1 class="rv">Data centers DATA4 à Nozay <span>quels impacts sur notre santé ?</span></h1>
-<p class="lede rv">Le campus DATA4 PAR3 est en construction sur l'ancien site Nokia, près des habitations et de la future ZAC du Verger. C'est une <q>installation industrielle classée pour la protection de l'environnement</q> (ICPE) : quels impacts sur notre santé, notre environnement et notre cadre de vie ? Simulez ce que vous entendrez chez vous.</p>
-<div class="hbtns rv"><a class="btn-r" href="#bruit">Simuler le bruit chez moi<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn-o" href="#ecarts">Nos inquiétudes<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<h1 class="rv">Data centers <span>quels impacts sur nos vies ?</span></h1>
+<p class="lede rv">Des data centers géants se construisent près de chez nous. Air, bruit, plomb, chaleur : nous lisons les dossiers pour vous, et vous montrons ce qui peut changer à votre porte.</p>
+<div class="hbtns rv"><a class="btn-r" href="#bruit">Simuler l'impact chez moi<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn-o" href="#ecarts">Nos inquiétudes<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<a class="hx-also rv" href="index.html#actus"><span aria-hidden="true">🤝</span>Nous soutenons aussi le projet de <b>Ballainvilliers</b><span aria-hidden="true">→</span></a>
 <ul class="facts rv"><li>87 groupes électrogènes</li><li>Cheminées de 27,8 m</li><li>Batteries au plomb</li><li>1 378 GWh/an</li><small>Chiffres du dossier d'autorisation, relevés par Nozay Nature Environnement.</small></ul></div></div>
 <div class="hx-media hx-tracts" id="hxm">
 <div class="hx-glow" aria-hidden="true"></div>
@@ -907,12 +928,12 @@ h1,h2,h3{font-weight:900;color:#1f4d2b}.d4hero h1,.d4hero h2{color:inherit}
 
 
 <section class="band" id="bruit" style="padding-top:clamp(18px,3vw,36px)"><div class="wrap">
-<h2>L'entendrez-vous chez vous ?</h2>
-<p class="intro">Tapez votre adresse ci-dessous ou dans la carte (toutes les adresses de France). Les couleurs montrent jusqu'où porte le bruit simulé du campus ; la fiche à côté traduit le résultat en sons du quotidien. Campus autorisé le 29 mai 2026, mises en service de fin 2027 à fin 2030.</p>
+<h2>Quel impact chez vous ?</h2>
+<p class="intro">Choisissez un thème, puis tapez votre adresse. Le bruit est calculé à partir des chiffres du dossier ; la pollution de l'air, les batteries au plomb et l'îlot de chaleur sont présentés sous forme d'illustrations, pour montrer ce qu'un simulateur complet permettra de voir. Campus autorisé le 29 mai 2026, mises en service de fin 2027 à fin 2030.</p>
 <div class="ctline" id="ctline" role="group" aria-label="Calendrier du chantier : simulation dans le temps">
 <div class="ct-head"><button class="ct-play" id="ctplay" aria-pressed="false"><span class="pi"><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2l8.3 4.8-8.3 4.8z"/></svg><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5h3v9H2zM7 1.5h3v9H7z"/></svg></span><span class="lbl">Simuler l'évolution</span></button>
 <span class="ct-hint"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M6 3L2 7l4 4M16 3l4 4-4 4M2 7h18"/></svg>Glissez le curseur rouge pour voyager dans le temps : la carte suit.</span>
-<form class="hsearch" id="hsearch" role="search" autocomplete="off"><label for="q2">Simulez le bruit chez vous</label><div class="hs-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q2" type="search" placeholder="Votre adresse (ex. 12 rue de Villarceau)" role="combobox" aria-controls="sug2" aria-autocomplete="list" enterkeyhint="search"><button type="submit">Simuler<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><ul id="sug2" role="listbox"></ul></div></form></div>
+<form class="hsearch" id="hsearch" role="search" autocomplete="off"><label for="q2">Simulez l'impact chez vous</label><div class="hs-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q2" type="search" placeholder="Votre adresse (ex. 12 rue de Villarceau)" role="combobox" aria-controls="sug2" aria-autocomplete="list" enterkeyhint="search"><button type="submit">Simuler<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><ul id="sug2" role="listbox"></ul></div></form></div>
 <div class="ct-body" id="ctbody">
 <div class="ct-rail" id="ctrail"><div class="ct-track" aria-hidden="true"><i class="ct-fill"></i><i class="ct-sim"></i><span class="ct-now"><em>Aujourd'hui</em></span></div>
 <div class="ct-thumb" id="ctthumb" role="slider" tabindex="0" aria-label="Date simulée du chantier" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ct-bub" id="ctbub">Aujourd'hui</span><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M5 1.5L1.5 5 5 8.5M9 1.5L12.5 5 9 8.5"/></svg></div></div>
@@ -923,6 +944,13 @@ h1,h2,h3{font-weight:900;color:#1f4d2b}.d4hero h1,.d4hero h2{color:inherit}
 <li style="--x:100%"><button data-v="3"><i></i><b>Fin 2030</b><span>Campus complet</span></button></li>
 </ol>
 </div></div>
+<div class="thbar" id="thbar" role="group" aria-label="Thème à simuler">
+<span class="thl">Que voulez-vous simuler ?</span>
+<button type="button" data-v="bruit" aria-pressed="true"><span aria-hidden="true">🔊</span><b>Nuisances sonores</b><small>Calcul détaillé</small></button>
+<button type="button" data-v="air" aria-pressed="false"><span aria-hidden="true">💨</span><b>Pollution de l'air</b><small>Fumées des groupes électrogènes</small></button>
+<button type="button" data-v="plomb" aria-pressed="false"><span aria-hidden="true">🔋</span><b>Batteries au plomb</b><small>Scénario d'incendie</small></button>
+<button type="button" data-v="chaleur" aria-pressed="false"><span aria-hidden="true">🌡️</span><b>Îlot de chaleur</b><small>Nozay + Marcoussis</small></button>
+</div>
 <div class="sim">
 <div>
 <div class="fig" id="fig"><div id="mapgl"></div><div class="nightveil" aria-hidden="true"></div><div class="search" role="search"><label for="q" class="sr">Votre adresse</label><svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="Tapez votre adresse…" autocomplete="off" role="combobox" aria-controls="sug" enterkeyhint="search"><ul id="sug" role="listbox"></ul></div><span hidden id="yinfo"></span><span hidden id="ystat"></span><span hidden id="mstat"></span><button hidden id="play" type="button"></button>
@@ -945,13 +973,13 @@ h1,h2,h3{font-weight:900;color:#1f4d2b}.d4hero h1,.d4hero h2{color:inherit}
 </div>
 <div class="card" aria-live="polite">
 <p class="where" id="where"></p>
+<div class="thres" id="thres" hidden></div>
 <div class="impact"><h4>Est-ce gênant chez vous ?</h4>
 <div class="rueq"><span>D'habitude, votre rue est…</span><div class="seg" id="rue"><button data-v="tcalme" aria-pressed="false">Très calme</button><button data-v="calme" aria-pressed="true">Calme</button><button data-v="animee" aria-pressed="false">Animée</button></div></div>
 <p class="ba" id="ba"></p>
 <div class="faces"><div class="face f0"><span class="emo big">😌</span><span>Aucun impact<small>couvert par le bruit habituel</small></span></div><div class="face f1"><span class="emo big">😐</span><span>Audible<small>dans les limites légales</small></span></div><div class="face f2"><span class="emo big">😟</span><span>Dépasse la limite légale<small>mesures correctives exigées</small></span></div></div>
 <p class="why">Un même bruit gêne plus dans une rue calme : un ronronnement de 35 dB se remarque la nuit dans un quartier silencieux, mais disparaît dans une rue à 60 dB. C'est pourquoi la loi mesure ce que le site <em>ajoute</em> au bruit habituel.</p></div>
 <p class="plain" id="plain"></p>
-<div class="ladder"><div class="lad" id="lad"></div><div class="refs" id="refs"></div></div>
 </div>
 <details class="pro" id="pro"><summary>Pour les professionnels : détails du calcul</summary>
 <div class="prob">
@@ -975,13 +1003,6 @@ h1,h2,h3{font-weight:900;color:#1f4d2b}.d4hero h1,.d4hero h2{color:inherit}
 </div>
 </div>
 </div>
-<div class="edu">
-<h3>Comprendre les décibels en 3 images</h3>
-<div class="grid3">
-<div class="educ"><div class="pics"><span class="emo big">📚</span><b>→</b><span class="emo big">🍽️</span></div><p><strong>+10 dB = deux fois plus fort</strong> pour l'oreille. Passer de 40 à 50 dB, c'est passer d'une bibliothèque à un lave-vaisselle.</p></div>
-<div class="educ"><div class="pics"><span class="emo big">🍽️</span><b>+</b><span class="emo big">🍽️</span><b>=</b><span class="num">+3 dB</span></div><p><strong>Deux sources identiques ne font pas le double :</strong> deux lave-vaisselle à 50 dB font 53 dB, pas 100.</p></div>
-<div class="educ"><div class="pics"><span class="emo big">☀️</span><span class="num">+5 dB</span><span class="emo big">🌙</span><span class="num">+3 dB</span></div><p><strong>La nuit, la règle est plus stricte.</strong> Le site ne doit ajouter que 3 dB au bruit habituel, contre 5 dB le jour (quand le quartier dépasse 45 dB).</p></div>
-</div></div>
 </div></section>
 
 <section class="band" id="projet-bref"><div class="wrap">
@@ -1187,7 +1208,7 @@ const rect=(x0,y0,x1,y1)=>[[toLL(x0,y0),toLL(x1,y0),toLL(x1,y1),toLL(x0,y1),toLL
 function dcGeo(){return{type:'FeatureCollection',features:Object.entries(FP).filter(([k])=>!k.startsWith('DC')||+k[3]<=S.ph).map(([k,f])=>({type:'Feature',properties:{k,h:f[4],t:f[5]},geometry:{type:'Polygon',coordinates:rect(f[0],f[1],f[2],f[3])}}))}}
 let TIP=null;
 // Bulle ludique sur la maison : explique le résultat avec des images du quotidien
-function tipHTML(){const T=TIP;if(!T)return'';
+function tipHTML(){const T=TIP;if(!T)return'';if(S.th!=='bruit')return thTip();
   if(S.ph===0)return'<b class="tt">🏗️ 2026 : rien à entendre… pour l\'instant</b><p>Aucun data center ne tourne encore : seul le chantier fait du bruit, et il n\'est pas simulé ici.</p><p class="tg">👉 Faites glisser la frise vers 2029 ou 2030 pour écouter l\'avenir.</p>';
   const F=[['😌','Aucun impact chez vous'],['😐','Audible, mais dans les règles'],['😟','Au-dessus de la limite légale']][T.g],c=Math.round(T.c),d=desc(c),diff=Math.round(T.res-T.c);
   const story=c<20?'Le data center arrive chez vous à <b>'+Math.max(0,c)+' dB</b> : moins que le souffle d\'une respiration. 🍃':'Le data center arrive chez vous à <b>'+c+' dB</b>, à peu près '+d[2]+' '+d[1]+'.';
@@ -1211,6 +1232,7 @@ function drawMap(){
     MK[p.k].setLngLat(toLL(p.x,p.y));
     const val=Math.round(db(pw(+$('res').value)+pw(lp(sources(),p.x,p.y))));
     const cc=Math.round(lp(sources(),p.x,p.y)),dd=desc(cc);const dm=Math.min(...B.map(b=>Math.hypot(p.x-b.x,p.y-b.y))),dist=dm<1000?Math.round(dm/10)*10+' m':(dm/1000).toFixed(1).replace('.',',')+' km';el.querySelector('span').innerHTML=a?(home&&S.addr?esc(S.addr)+' · à '+dist+' du data center<br>':'')+(S.ph===0?EM('🏗️')+' 2026 : chantier, pas encore de data center en service':cc<20?EM('👂')+' Data center : inaudible ici':EM(dd[1])+' Data center : <b>'+cc+' dB</b> · comme '+dd[2]):esc(home?'Ma maison':p.n.split(' (')[0].split(' —')[0])});
+  thMap();
 }
 if(hasGL){
   paintNoise();
@@ -1219,13 +1241,14 @@ if(hasGL){
     locale:{'NavigationControl.ZoomIn':'Zoomer','NavigationControl.ZoomOut':'Dézoomer','NavigationControl.ResetBearing':'Remettre au nord','CooperativeGesturesHandler.WindowsHelpText':'Ctrl + molette pour zoomer (ou cliquez d’abord sur la carte)','CooperativeGesturesHandler.MacHelpText':'⌘ + molette pour zoomer (ou cliquez d’abord sur la carte)','CooperativeGesturesHandler.MobileHelpText':'Utilisez deux doigts pour déplacer la carte'},
     style:{version:8,sources:{
       orthoW:{type:'image',url:'ortho_large.jpg',coordinates:CORNW},planW:{type:'image',url:'plan_large.jpg',coordinates:CORNW},ortho:{type:'image',url:'ortho.jpg',coordinates:CORN},plan:{type:'image',url:'plan_hd.jpg',coordinates:CORN},
-      noise:{type:'canvas',canvas:NC,coordinates:CORN,animate:false},
+      noise:{type:'canvas',canvas:NC,coordinates:CORN,animate:false},th:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
       bat:{type:'geojson',data:{type:'FeatureCollection',features:[]}},dc:{type:'geojson',data:dcGeo()},
       zone:{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[ZONE.concat([ZONE[0]]).map(p=>toLL(p[0],p[1]))]}}}},
      layers:[{id:'bg',type:'background',paint:{'background-color':'#dfe3d6'}},
       {id:'orthoW',type:'raster',source:'orthoW',paint:{'raster-fade-duration':0}},{id:'planW',type:'raster',source:'planW',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},{id:'ortho',type:'raster',source:'ortho',paint:{'raster-fade-duration':0}},
       {id:'plan',type:'raster',source:'plan',layout:{visibility:'none'},paint:{'raster-fade-duration':0}},
       {id:'noise',type:'raster',source:'noise',paint:{'raster-opacity':.55,'raster-fade-duration':0}},
+      {id:'th-fill',type:'fill',source:'th',paint:{'fill-color':['get','c'],'fill-opacity':['get','o']}},{id:'th-line',type:'line',source:'th',paint:{'line-color':['get','c'],'line-width':1.6,'line-opacity':.9}},
       {id:'zone',type:'line',source:'zone',paint:{'line-color':'#fff','line-width':2.5,'line-dasharray':[2,1.5]}},
       {id:'bat',type:'fill-extrusion',source:'bat',filter:['!=',['get','z'],1],paint:{'fill-extrusion-color':['match',['get','u'],'Industriel','#c9c3bb','Commercial et services','#d8cfc4','#efe9e1'],'fill-extrusion-height':['coalesce',['get','h'],6],'fill-extrusion-opacity':.92}},
       {id:'dc',type:'fill-extrusion',source:'dc',paint:{'fill-extrusion-color':['match',['get','t'],'dc','#26282b','ge','#7a7f86','#b9b2a8'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.9}}]}});
@@ -1271,7 +1294,6 @@ $('fs').addEventListener('click',async()=>{
 document.addEventListener('fullscreenchange',()=>setFs(!!document.fullscreenElement));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pseudo){pseudo=false;fig.classList.remove('full');document.body.style.overflow='';setFs(false)}});
 const REF=[[30,'Chambre la nuit','🌙'],[40,'Bibliothèque, pluie fine','📚'],[50,'Lave-vaisselle','🍽️'],[60,'Conversation','🗣️'],[70,'Rue animée','🚗']];
-$('refs').innerHTML=REF.map(r=>`<div>${EM(r[2])}<strong>${r[0]} dB</strong>${r[1]}</div>`).join('');
 const lx=v=>Math.max(0,Math.min(100,(v-25)/50*100));
 function plain(c){if(S.ph===0)return'En 2026, le campus est en chantier : aucun data center ne fonctionne encore. (Le bruit du chantier lui-même n\'est pas simulé.)';if(c<20)return'Chez vous, le data center serait inaudible : son bruit se perd dans celui du quartier.';const d=desc(c);return'Chez vous, le data center s\'entendrait comme '+d[2]+' (environ '+Math.round(c)+' dB).'}
 // ---------- Recherche d'adresse (Base Adresse Nationale) ----------
@@ -1301,6 +1323,61 @@ for(const id of ['q','q2']){
   $(SB[id]).addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)pick(hits[+li.dataset.i])})}
 $('hsearch').addEventListener('submit',e=>{e.preventDefault();if(cur==='q2'&&hits.length)pick(hits[Math.max(0,sel)]);else{$('q2').focus();showSug('q2')}});
 document.addEventListener('click',e=>{if(!e.target.closest('.search,.hsearch')){$('sug').innerHTML=$('sug2').innerHTML=''}});
+// ---------- Thèmes du simulateur : bruit (calcul), air, plomb, chaleur (illustrations indicatives) ----------
+S.th='bruit';
+const CX=B.reduce((s,b)=>s+b.x,0)/B.length,CY=B.reduce((s,b)=>s+b.y,0)/B.length,WIND=Math.PI/4; // vents dominants : du sud-ouest vers le nord-est
+const MARC=(()=>{const[x,y]=fromLL(2.2235,48.6525);return{x,y}})(); // campus Data4 de Marcoussis, position approximative
+const TH={
+ air:{n:"Pollution de l'air",ic:'💨',c:['#a9b8d4','#6f84b0','#3e5285'],lt:'Panache des groupes électrogènes (NOx, particules fines), poussé vers le nord-est par les vents dominants :',
+  lv:['Hors du panache','Fumées diluées','Exposé','Très exposé'],
+  x:["Votre adresse est en dehors du panache dans ce scénario.","Les fumées des groupes électrogènes arrivent ici très diluées.","Votre adresse est sous le panache : NOx et particules fines peuvent y être mesurables.","Votre adresse est au cœur du panache, sous les vents dominants."],
+  note:()=>S.scn==='secours'?"Scénario panne du réseau : les 87 groupes électrogènes peuvent tourner ensemble 24 h, 48 h, voire 8 jours.":S.scn==='essai'?"Scénario essai : quelques groupes testés en même temps, pendant un temps limité.":"Fonctionnement normal : les groupes ne tournent que pour les essais. Choisissez le scénario « Panne » pour voir le pire cas.",
+  ask:"une dépollution réellement efficace, des simulations actualisées et un réseau indépendant de mesure de l'air (NO₂, PM2,5, PM10) autour du site."},
+ plomb:{n:'Batteries au plomb',ic:'🔋',c:['#f0d48d','#d99a36','#8a5a12'],lt:"Zone où les fumées d'un incendie des batteries (156 MW au plomb) pourraient retomber :",
+  lv:['Hors zone','Vigilance','Exposé','Très exposé'],
+  x:["Votre adresse est en dehors de la zone illustrée.","Des retombées de fumées restent possibles ici, à distance.","Fumées toxiques possibles : un confinement serait probable en cas d'incendie.","Au plus près des batteries : c'est là que l'exposition serait la plus forte."],
+  note:()=>"Scénario d'accident : incendie des batteries au plomb. Risque de contamination irréversible des sols et des jardins.",
+  ask:"l'abandon du plomb à PAR3 et l'étude des alternatives lithium (LFP, LTO)."},
+ chaleur:{n:'Îlot de chaleur',ic:'🌡️',c:['#f6c7a0','#e8874c','#c4421c'],lt:'Rejets de chaleur des data centers de Nozay et de Marcoussis, pendant une canicule :',
+  lv:['Peu concerné','Léger','Marqué','Fort'],
+  x:["Peu d'effet attendu des rejets de chaleur à cette adresse.","Léger réchauffement possible les nuits de canicule.","Réchauffement marqué possible pendant les canicules.","Au cœur de l'îlot de chaleur des data centers."],
+  note:()=>"Les deux campus, à Nozay et à Marcoussis, rejettent beaucoup de chaleur : leurs effets se cumulent lors des épisodes de canicule.",
+  ask:"une étude des rejets thermiques des deux sites et de leurs effets sur les quartiers."}};
+const ellPts=(cx,cy,a,b,ang)=>{const r=[];for(let i=0;i<=56;i++){const t=i/56*2*Math.PI,x=a*Math.cos(t),y=b*Math.sin(t);r.push(toLL(cx+x*Math.cos(ang)-y*Math.sin(ang),cy+x*Math.sin(ang)+y*Math.cos(ang)))}return[r]};
+const inEll=(px,py,z)=>{const dx=px-z.cx,dy=py-z.cy,x=dx*Math.cos(z.ang)+dy*Math.sin(z.ang),y=-dx*Math.sin(z.ang)+dy*Math.cos(z.ang);return x*x/(z.a*z.a)+y*y/(z.b*z.b)<=1};
+function zones(){const Z=[],k=S.ph/3;
+  if(S.th==='air'&&S.ph){const f=(S.scn==='secours'?1:S.scn==='essai'?.55:.28)*(.6+.4*k);
+    [[2400,800,1],[1400,480,2],[700,250,3]].forEach(([L,W,l])=>{const a=L*f/2,b=W*f/2;Z.push({l,cx:CX+Math.cos(WIND)*a*.8,cy:CY+Math.sin(WIND)*a*.8,a,b,ang:WIND})})}
+  if(S.th==='plomb'&&S.ph){const s=.7+.3*k;[[1000,1],[600,2],[300,3]].forEach(([r,l])=>Z.push({l,cx:CX+Math.cos(WIND)*r*s*.3,cy:CY+Math.sin(WIND)*r*s*.3,a:r*s,b:r*s*.8,ang:WIND}))}
+  if(S.th==='chaleur'){const sites=[[MARC,1]];if(S.ph)sites.push([{x:CX,y:CY},.45+.55*k]);
+    sites.forEach(([c,s])=>[[950,1],[580,2],[300,3]].forEach(([r,l])=>Z.push({l,cx:c.x,cy:c.y,a:r*s,b:r*s,ang:0})))}
+  return Z}
+const lvlAt=(x,y)=>zones().reduce((m,z)=>inEll(x,y,z)?Math.max(m,z.l):m,0);
+const none2026=()=>S.ph===0&&S.th!=='chaleur';
+const LEGB=$('leg').innerHTML;let MARCM=null;
+function thMap(){if(!ready)return;const on=S.th!=='bruit',T=TH[S.th];
+  map.setLayoutProperty('noise','visibility',!on&&$('nz').getAttribute('aria-pressed')==='true'?'visible':'none');
+  $('fig').classList.toggle('th-on',on);
+  map.getSource('th').setData({type:'FeatureCollection',features:on?zones().map(z=>({type:'Feature',properties:{c:T.c[z.l-1],o:[.2,.28,.4][z.l-1]},geometry:{type:'Polygon',coordinates:ellPts(z.cx,z.cy,z.a,z.b,z.ang)}})):[]});
+  if(!MARCM){MARCM=mkEl('dclab','Data4 Marcoussis');new maplibregl.Marker({element:MARCM}).setLngLat(toLL(MARC.x,MARC.y)).addTo(map)}
+  MARCM.style.display=S.th==='chaleur'?'':'none';
+  if(on){const p=P.find(q=>q.k===S.pt),el=MK[p.k].getElement(),l=lvlAt(p.x,p.y);
+    el.querySelector('span').innerHTML=(p.k==='perso'&&S.addr?esc(S.addr)+'<br>':'')+(none2026()?EM('🏗️')+' 2026 : aucun data center en service':EM(T.ic)+' '+T.n+' : <b>'+T.lv[l]+'</b>')}}
+function thTip(){const T=TH[S.th],p=P.find(q=>q.k===S.pt),l=lvlAt(p.x,p.y);
+  if(none2026())return'<b class="tt">🏗️ 2026 : rien à simuler… pour l\'instant</b><p>Aucun data center ne fonctionne encore à Nozay.</p><p class="tg">👉 Faites glisser la frise vers 2029 ou 2030.</p>';
+  return'<b class="tt">'+T.ic+' '+T.n+' : '+T.lv[l]+'</b><p>'+T.x[l]+'</p><p class="tg">'+T.note()+'</p>'}
+function thUpdate(p){const on=S.th!=='bruit',T=TH[S.th];
+  for(const el of [document.querySelector('.card .impact'),$('plain'),$('pro'),$('nz'),$('op'),$('opO').parentNode])if(el)el.hidden=on;
+  $('thres').hidden=!on;
+  $('leg').innerHTML=on?'<span class="lt">'+T.lt+'</span>'+T.c.map((c,i)=>'<span><i style="background:'+c+'"></i>'+T.lv[i+1]+'</span>').join('')+(S.th==='chaleur'?'<span><small>Marcoussis : position approximative</small></span>':''):LEGB;
+  if(!on)return;const l=lvlAt(p.x,p.y),z=none2026();
+  $('thres').innerHTML='<div class="th-top"><span class="th-ic" aria-hidden="true">'+T.ic+'</span><div><span class="th-k">'+T.n+' · chez vous</span><b class="th-lv">'+(z?'Pas encore concerné':T.lv[l])+'</b></div></div>'
+   +'<div class="th-meter" aria-hidden="true">'+[0,1,2,3].map(i=>'<i style="background:'+(i<=l&&!z?(i?T.c[i-1]:'#9fb59a'):'#e6ebe1')+'"></i>').join('')+'</div>'
+   +'<p>'+(z?"En 2026, le campus est en chantier : aucun data center ne fonctionne encore. Faites glisser la frise vers 2029 ou 2030.":T.x[l])+'</p>'
+   +'<p class="th-note">'+T.note()+'</p>'
+   +'<p class="th-ask"><b>Ce que nous demandons :</b> '+T.ask+' <a href="#ecarts">Nos inquiétudes →</a></p>'
+   +'<p class="th-warn">⚠️ Illustration indicative, pas une modélisation officielle : elle montre ce qu\'un simulateur complet pourra calculer avec les données du dossier.</p>'}
+$('thbar').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;S.th=b.dataset.v;for(const x of $('thbar').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);update()});
 // ---------- Calcul et affichage ----------
 function update(){
   const p=P.find(q=>q.k===S.pt),src=sources(),c=lp(src,p.x,p.y),res=+$('res').value;
@@ -1313,9 +1390,9 @@ function update(){
   {const dm=Math.min(...B.map(b=>Math.hypot(p.x-b.x,p.y-b.y))),dist=dm<1000?Math.round(dm/10)*10+' m':(dm/1000).toFixed(1).replace('.',',')+' km';$('where').innerHTML=EM('📍')+' '+esc(S.pt==='perso'?(S.addr||'Point choisi sur la carte'):P.find(q=>q.k===S.pt).n.split(' (')[0]+' (exemple)')+' · à '+dist+' du data center le plus proche'}
   $('yinfo').textContent=YI[S.ph];$('ystat').textContent=['2026 (aujourd\'hui) · chantier','fin 2027 · DC01','2029 · + DC02','fin 2030 · complet'][S.ph];$('nGEo').textContent=$('nGE').value;$('mstat').textContent=(S.per==='jour'?'Jour':'Nuit')+' · '+(S.scn==='normal'?'Normal':S.scn==='essai'?'Essai de '+$('nGE').value+' groupe'+($('nGE').value>1?'s':''):'Panne réseau');$('mnGEo').textContent=$('nGE').value;$('lwGo').textContent=$('lwG').value+' dB(A)';$('lwCo').textContent=$('lwC').value+' dB(A)';$('scrO').textContent='−'+$('scr').value+' dB';
   $('plain').textContent=plain(c)+(c>=20&&em<1?' Mais les bruits habituels de votre rue le couvriraient.':'');{const g=em<1?0:(t===null||em<=t)?1:2;$('ba').innerHTML=`${EM('🏠')} Votre rue : <b>${res} dB</b> habituels → avec le data center : <b>${amb.toFixed(1)} dB</b> <span class="delta">(+${em.toFixed(1)} dB)</span>`;['Inaudible','Perceptible, dans les règles','Gênant, au-dessus des règles'];document.querySelectorAll('.face').forEach((f,i)=>f.classList.toggle('on',i===g))}$('opO').textContent=$('op').value+' %';
-  $('lad').innerHTML=REF.map(r=>`<i style="left:${lx(r[0])}%"></i>`).join('')+`<b style="left:${lx(c)}%"></b><em style="left:${Math.min(85,Math.max(12,lx(c)))}%">data center : ${S.ph===0?'—':Math.round(c)+' dB'}</em>`;
   $('calc').innerHTML='<tr><td>Source</td><td>Lw total</td></tr>'+src.map(s=>`<tr><td>${s.b} · ${s.t}</td><td>${s.lw.toFixed(1)} dB(A)</td></tr>`).join('');
   TIP={c,res,amb,em,t,g:em<1?0:(t===null||em<=t)?1:2};
+  thUpdate(p);
   drawMap();
 }
 const RUE={tcalme:{jour:38,nuit:30},calme:{jour:45,nuit:38},animee:{jour:55,nuit:47}},RUEL={tcalme:'très calme',calme:'calme',animee:'animée'};S.rue='calme';

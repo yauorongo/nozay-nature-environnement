@@ -84,6 +84,12 @@ body h1,body h2,body h3{font-family:Nunito,sans-serif;font-weight:900;color:#1f4
 /* actualités */
 .chip{border-radius:999px;padding:.55rem 1rem;font-weight:700;font-size:14.5px;line-height:1;background:#fff;color:#1f4d2b;box-shadow:inset 0 0 0 1.5px #cfe0c4;transition:transform .35s var(--spring),background-color .2s,color .2s;outline:none}
 .chip:hover{box-shadow:inset 0 0 0 1.5px #3d7a2a;transform:translateY(-1px)}.chip:active{transform:scale(.96)}.chip:focus-visible{outline:3px solid #7cc0bf;outline-offset:3px}
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#f3f8ef;box-shadow:inset 0 0 0 1px #dfe8d8}
+.seg button{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.7rem 1.2rem;font:800 15.5px/1 Nunito,sans-serif;color:#1f4d2b;outline:none;transition:transform .35s var(--spring),background-color .2s,color .2s}
+.seg button:hover{background:#fff}.seg button:active{transform:scale(.96)}.seg button:focus-visible{outline:3px solid #7cc0bf;outline-offset:2px}
+.seg button[aria-pressed="true"]{background:#1f4d2b;color:#fff;box-shadow:0 6px 14px -6px rgba(31,77,43,.55)}
+.seg .fc{font:600 12.5px/1 "Nunito Sans",sans-serif;opacity:.7}
+.chip.sub{padding:.45rem .85rem;font-size:13.5px}.chip[hidden]{display:none}
 .chip[aria-pressed="true"]{background:#3d7a2a;color:#fff;box-shadow:none}.chip .fc{opacity:.7;font-weight:600;margin-left:.3rem}
 .ntrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 4px 24px;margin:0 -4px -24px;outline:none}
 .ntrack::-webkit-scrollbar{display:none}.ntrack:focus-visible{outline:3px solid #7cc0bf;outline-offset:4px;border-radius:24px}
@@ -119,7 +125,7 @@ body h1,body h2,body h3{font-family:Nunito,sans-serif;font-weight:900;color:#1f4
       <a class="lnk nav-a" href="#agir">Participer</a>
       <a class="lnk nav-a" href="#contact">Contact</a>
     </nav>
-    <a href="#agir" class="btn btn-p hidden sm:inline-flex !py-3 !px-5 text-[15px] ml-auto lg:ml-0">Nous rejoindre</a>
+    <a href="adherents.html#connexion" class="btn btn-p hidden sm:inline-flex !py-3 !px-5 text-[15px] ml-auto lg:ml-0"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.7-3.2 3.2-5 6.2-5s5.5 1.8 6.2 5"/></svg>Adhérents</a>
     <button id="mbtn" type="button" class="btn btn-o lg:hidden !p-3 ml-auto sm:ml-0" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:20px;height:20px"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
     </button>
@@ -131,6 +137,7 @@ body h1,body h2,body h3{font-family:Nunito,sans-serif;font-weight:900;color:#1f4
       <li><a class="lnk block py-3" href="#actus">Actualités</a></li>
       <li><a class="lnk block py-3" href="#agir">Participer</a></li>
       <li><a class="lnk block py-3" href="#contact">Contact</a></li>
+      <li><a class="lnk block py-3 text-leaf" href="adherents.html#connexion">Espace adhérents</a></li>
     </ul>
   </nav>
 </header>
@@ -306,11 +313,14 @@ body h1,body h2,body h3{font-family:Nunito,sans-serif;font-weight:900;color:#1f4
     <div class="rv text-center max-w-2xl mx-auto">
       <span class="kicker">Actualités</span>
       <h2 class="mt-3 text-[32px] sm:text-[42px]">Actualités &amp; rendez-vous</h2>
-      <p class="mt-4 text-[17px] text-soft">Réunions, enquêtes publiques et décisions qui concernent Nozay. Chaque information est accompagnée de sa source.</p>
+      <p class="mt-4 text-[17px] text-soft">La vie de l'association et l'actualité de nos projets : réunions, enquêtes publiques, décisions. Chaque information est accompagnée de sa source.</p>
     </div>
     <div id="nnext" class="rv mt-12" hidden></div>
-    <div class="rv mt-10 flex flex-wrap items-center justify-between gap-4">
-      <div id="nfilt" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les actualités"></div>
+    <div class="rv mt-10 flex flex-wrap items-end justify-between gap-4">
+      <div class="min-w-0">
+        <div id="ngrp" class="seg" role="group" aria-label="Catégorie d'actualités"></div>
+        <div id="nfilt" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Sous-catégorie"></div>
+      </div>
       <div class="flex gap-3">
         <button type="button" class="cbtn !w-11 !h-11" id="nprev" aria-label="Actualités précédentes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
         <button type="button" class="cbtn !w-11 !h-11" id="nnextb" aria-label="Actualités suivantes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
@@ -333,8 +343,8 @@ body h1,body h2,body h3{font-family:Nunito,sans-serif;font-weight:900;color:#1f4
       <div class="rv bg-white rounded-3xl p-7 flex flex-col" style="box-shadow:var(--sh-2)">
         <span class="ico bg-[#e7f2df] text-leaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M17 8v6M14 11h6"/></svg></span>
         <h3 class="mt-5 text-[21px]">Adhérer</h3>
-        <p class="mt-1 text-soft flex-1">Soutenir l'association et participer à ses décisions. Demandez-nous le bulletin d'adhésion.</p>
-        <a href="mailto:nne91@etik.com?subject=Adh%C3%A9sion%20%C3%A0%20Nozay%20Nature%20Environnement" class="btn btn-p mt-5 self-start !py-3 text-[15px]">Demander le bulletin<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p class="mt-1 text-soft flex-1">Soutenir l'association et participer à ses décisions. Cotisation annuelle : 25 €, adhésion en ligne en 2 minutes.</p>
+        <a href="adherents.html#adherer" class="btn btn-p mt-5 self-start !py-3 text-[15px]">Adhérer en ligne<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
       <div class="rv bg-white rounded-3xl p-7 flex flex-col" style="box-shadow:var(--sh-2);transition-delay:.06s">
         <span class="ico bg-[#e1f1f0] text-water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.6v.2"/></svg></span>
@@ -424,18 +434,26 @@ mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.hidden=true;mb.setA
  const card=n=>{const d0=at(n.d),d1=n.f?at(n.f):null,done=n.st==='done';
   const badge=n.st==='live'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-kingfisher text-white rounded px-2 py-1">En cours</span>':n.st==='soon'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#f6d98f] text-pine rounded px-2 py-1">À venir</span>':n.rdv?'<span class="text-[11px] font-bold uppercase tracking-wide bg-rule text-soft rounded px-2 py-1">Terminé</span>':'';
   const meta=n.rdv?'🕗 '+JO[d0.getDay()]+(n.h?', '+hr(n):'')+' · 📍 '+n.lieu:d1?'Du '+fd(d0)+' au '+fd(d1):fd(d0);
-  return '<article class="ncard bg-white rounded-3xl border border-rule p-6 flex flex-col" style="box-shadow:var(--sh-1)" data-st="'+n.st+'" data-cat="'+CAT(n)+'">'
+  return '<article class="ncard bg-white rounded-3xl border border-rule p-6 flex flex-col" style="box-shadow:var(--sh-1)" data-st="'+n.st+'" data-cat="'+CAT(n)+'" data-g="'+(n.g||'projet')+'">'
    +'<div class="flex items-start gap-4"><span class="shrink-0 w-14 text-center leading-none"><b class="block font-head font-black text-[30px] '+(done?'text-soft':'text-leaf')+'">'+d0.getDate()+'</b><span class="block mt-1 text-[11px] font-bold uppercase text-pine">'+MO[d0.getMonth()]+'</span><span class="block text-[11px] text-soft">'+d0.getFullYear()+'</span></span>'
-   +'<div class="min-w-0"><div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-bold uppercase tracking-wide bg-pine text-white rounded px-2 py-1">'+esc(n.tag)+'</span>'+badge+'</div>'
+   +'<div class="min-w-0"><div class="flex flex-wrap gap-1.5">'+(n.g==='asso'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#e7f2df] text-leaf rounded px-2 py-1">🌿 Association</span>':'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#e1f1f0] text-water rounded px-2 py-1">'+esc(n.p||'Projet')+'</span>')+'<span class="text-[11px] font-bold uppercase tracking-wide bg-pine text-white rounded px-2 py-1">'+esc(n.tag)+'</span>'+badge+'</div>'
    +'<h3 class="mt-2 text-[18px] leading-snug">'+esc(n.t)+'</h3><p class="mt-1 text-[13.5px] text-soft leading-snug">'+esc(meta)+'</p></div></div>'
    +'<p class="mt-4 text-[14.5px] leading-relaxed flex-1">'+esc(n.x)+'</p>'
-   +'<a class="nsrc self-start mt-4 text-[13.5px] font-bold text-pine" href="'+esc(n.url)+'" target="_blank" rel="noopener">Source : '+esc(n.src)+' ↗</a></article>'};
+   +(n.url?'<a class="nsrc self-start mt-4 text-[13.5px] font-bold text-pine" href="'+esc(n.url)+'" target="_blank" rel="noopener">Source : '+esc(n.src)+' ↗</a>':'<span class="mt-4 text-[13.5px] text-soft">Source : '+esc(n.src)+'</span>')+'</article>'};
  const tr=$('ntrack');tr.innerHTML=L.map(card).join('');const cards=[...tr.children];
  // filtres
- const F=[['all','Tout'],['act','📅 À venir & en cours',c=>c.dataset.st!=='done'],['reu','🗣️ Réunions',c=>c.dataset.cat==='reu'],['enq','📝 Enquêtes publiques',c=>c.dataset.cat==='enq'],['dec','⚖️ Décisions & avis',c=>c.dataset.cat==='dec']];
- $('nfilt').innerHTML=F.map(([k,l,t],i)=>'<button type="button" class="chip" data-v="'+k+'" aria-pressed="'+(i===0)+'">'+l+'<span class="fc">'+(t?cards.filter(t).length:cards.length)+'</span></button>').join('');
+ // Catégories (Association / Projets) puis sous-catégories
+ const G=[['all','Tout',()=>true],['asso','🌿 Association',c=>c.dataset.g==='asso'],['projet','🏗️ Projets',c=>c.dataset.g==='projet']];
+ const F=[['all','Toutes',()=>true],['act','📅 À venir & en cours',c=>c.dataset.st!=='done'],['reu','🗣️ Réunions',c=>c.dataset.cat==='reu'],['enq','📝 Enquêtes publiques',c=>c.dataset.cat==='enq'],['dec','⚖️ Décisions & avis',c=>c.dataset.cat==='dec']];
+ let gk='all',fk='all';
  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth;$('nprev').disabled=tr.scrollLeft<=4;$('nnextb').disabled=tr.scrollLeft>=max-4};
- $('nfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=F.find(x=>x[0]===b.dataset.v)[2];for(const x of $('nfilt').children)x.setAttribute('aria-pressed',x===b);for(const c of cards)c.hidden=!!t&&!t(c);tr.scrollTo({left:0});requestAnimationFrame(upd)});
+ const draw=()=>{const g=G.find(x=>x[0]===gk)[2],inG=cards.filter(g);
+  $('ngrp').innerHTML=G.map(([k,l,t])=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===gk)+'">'+l+'<span class="fc">'+cards.filter(t).length+'</span></button>').join('');
+  $('nfilt').innerHTML=F.map(([k,l,t])=>{const n=inG.filter(t).length;return '<button type="button" class="chip sub" data-v="'+k+'" aria-pressed="'+(k===fk)+'"'+(n||k===fk?'':' hidden')+'>'+l+'<span class="fc">'+n+'</span></button>'}).join('');
+  const t=F.find(x=>x[0]===fk)[2];for(const c of cards)c.hidden=!(g(c)&&t(c));tr.scrollTo({left:0});requestAnimationFrame(upd)};
+ $('ngrp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gk=b.dataset.v;fk='all';draw()});
+ $('nfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fk=b.dataset.v;draw()});
+ draw();
  const step=d=>{const w=(cards.find(c=>!c.hidden)||{offsetWidth:320}).offsetWidth+20;tr.scrollBy({left:d*Math.max(1,Math.floor(tr.clientWidth/w))*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
  $('nprev').addEventListener('click',()=>step(-1));$('nnextb').addEventListener('click',()=>step(1));
  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
