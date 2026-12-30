@@ -4,8 +4,12 @@
   "outputDirectory": ".",
   "headers": [
     {
-      "source": "/(.*)\\.(jpg|json|csv|js|css)",
+      "source": "/(.*)\\.(jpg|png|webp|pdf)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/(.*)\\.(js|json|csv|css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ]
 }
