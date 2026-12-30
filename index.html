@@ -96,9 +96,16 @@ body h1,body h2,body h3{font-family:Nunito,sans-serif;font-weight:900;color:#1f4
 .ncard{flex:0 0 min(340px,82vw);scroll-snap-align:start;transition:transform .45s var(--spring),box-shadow .45s var(--out)}
 .ncard:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
 .ncard[hidden]{display:none}
+.ncard.hot{position:relative;border-color:#e9b48c!important;background:linear-gradient(180deg,#fff6ee 0,#fff 140px)!important;box-shadow:0 0 0 1px rgba(200,100,30,.18),0 14px 34px -14px rgba(200,100,30,.45)!important}
+.ncard.hot::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#c8641e,#e3ad3c)}
+.hotb{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:#c8641e;border-radius:4px;padding:4px 8px}
+.hotb i{position:relative;width:7px;height:7px;border-radius:50%;background:#fff}
+.hotb i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:hotp 1.6s ease-out infinite}
+.hotpill{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;border-radius:999px;background:#c8641e;color:#fff;font-size:11px;letter-spacing:.06em;vertical-align:middle}
+@keyframes hotp{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .nsrc{border-bottom:1.5px solid #7fae45;transition:color .2s}.nsrc:hover{color:#3d7a2a}.nsrc:active{opacity:.7}.nsrc:focus-visible{outline:3px solid #7cc0bf;outline-offset:2px;border-radius:4px}
 .cbtn:disabled{opacity:.35;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.ntrack{scroll-behavior:auto}.ncard,.chip{transition:none}}
+@media (prefers-reduced-motion:reduce){.ntrack{scroll-behavior:auto}.ncard,.chip{transition:none}.hotb i::after{animation:none}}
 @media (prefers-reduced-motion:reduce){.pcar-track{scroll-behavior:auto}.pslide,.cbtn,.cdot{transition:none}}
 </style>
 </head>
@@ -430,11 +437,12 @@ mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.hidden=true;mb.setA
  const CAT=n=>n.rdv?'reu':/enquête/i.test(n.tag)?'enq':'dec';
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
  // à venir et en cours d'abord (du plus proche au plus lointain), puis le passé (du plus récent au plus ancien)
- const L=N.map(n=>({...n,st:stat(n)})).sort((p,q)=>(p.st==='done')-(q.st==='done')||(p.st==='done'?(q.d<p.d?-1:1):(p.d<q.d?-1:1)));
+ const H=n=>!!n.hot&&n.st!=='done';
+ const L=N.map(n=>({...n,st:stat(n)})).sort((p,q)=>H(q)-H(p)||(p.st==='done')-(q.st==='done')||(p.st==='done'?(q.d<p.d?-1:1):(p.d<q.d?-1:1)));
  const card=n=>{const d0=at(n.d),d1=n.f?at(n.f):null,done=n.st==='done';
-  const badge=n.st==='live'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-kingfisher text-white rounded px-2 py-1">En cours</span>':n.st==='soon'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#f6d98f] text-pine rounded px-2 py-1">À venir</span>':n.rdv?'<span class="text-[11px] font-bold uppercase tracking-wide bg-rule text-soft rounded px-2 py-1">Terminé</span>':'';
+  const badge=(H(n)?'<span class="hotb"><i aria-hidden="true"></i>🔥 Actu chaude</span>':'')+(n.st==='live'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-kingfisher text-white rounded px-2 py-1">En cours</span>':n.st==='soon'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#f6d98f] text-pine rounded px-2 py-1">À venir</span>':n.rdv?'<span class="text-[11px] font-bold uppercase tracking-wide bg-rule text-soft rounded px-2 py-1">Terminé</span>':'');
   const meta=n.rdv?'🕗 '+JO[d0.getDay()]+(n.h?', '+hr(n):'')+' · 📍 '+n.lieu:d1?'Du '+fd(d0)+' au '+fd(d1):fd(d0);
-  return '<article class="ncard bg-white rounded-3xl border border-rule p-6 flex flex-col" style="box-shadow:var(--sh-1)" data-st="'+n.st+'" data-cat="'+CAT(n)+'" data-g="'+(n.g||'projet')+'">'
+  return '<article class="ncard'+(H(n)?' hot':'')+' bg-white rounded-3xl border border-rule p-6 flex flex-col" style="box-shadow:var(--sh-1)" data-st="'+n.st+'" data-cat="'+CAT(n)+'" data-g="'+(n.g||'projet')+'"'+(H(n)?' data-hot="1"':'')+'>'
    +'<div class="flex items-start gap-4"><span class="shrink-0 w-14 text-center leading-none"><b class="block font-head font-black text-[30px] '+(done?'text-soft':'text-leaf')+'">'+d0.getDate()+'</b><span class="block mt-1 text-[11px] font-bold uppercase text-pine">'+MO[d0.getMonth()]+'</span><span class="block text-[11px] text-soft">'+d0.getFullYear()+'</span></span>'
    +'<div class="min-w-0"><div class="flex flex-wrap gap-1.5">'+(n.g==='asso'?'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#e7f2df] text-leaf rounded px-2 py-1">🌿 Association</span>':'<span class="text-[11px] font-bold uppercase tracking-wide bg-[#e1f1f0] text-water rounded px-2 py-1">'+esc(n.p||'Projet')+'</span>')+'<span class="text-[11px] font-bold uppercase tracking-wide bg-pine text-white rounded px-2 py-1">'+esc(n.tag)+'</span>'+badge+'</div>'
    +'<h3 class="mt-2 text-[18px] leading-snug">'+esc(n.t)+'</h3><p class="mt-1 text-[13.5px] text-soft leading-snug">'+esc(meta)+'</p></div></div>'
@@ -444,7 +452,7 @@ mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.hidden=true;mb.setA
  // filtres
  // Catégories (Association / Projets) puis sous-catégories
  const G=[['all','Tout',()=>true],['asso','🌿 Association',c=>c.dataset.g==='asso'],['projet','🏗️ Projets',c=>c.dataset.g==='projet']];
- const F=[['all','Toutes',()=>true],['act','📅 À venir & en cours',c=>c.dataset.st!=='done'],['reu','🗣️ Réunions',c=>c.dataset.cat==='reu'],['enq','📝 Enquêtes publiques',c=>c.dataset.cat==='enq'],['dec','⚖️ Décisions & avis',c=>c.dataset.cat==='dec']];
+ const F=[['all','Toutes',()=>true],['hot','🔥 Actus chaudes',c=>!!c.dataset.hot],['act','📅 À venir & en cours',c=>c.dataset.st!=='done'],['reu','🗣️ Réunions',c=>c.dataset.cat==='reu'],['enq','📝 Enquêtes publiques',c=>c.dataset.cat==='enq'],['dec','⚖️ Décisions & avis',c=>c.dataset.cat==='dec']];
  let gk='all',fk='all';
  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth;$('nprev').disabled=tr.scrollLeft<=4;$('nnextb').disabled=tr.scrollLeft>=max-4};
  const draw=()=>{const g=G.find(x=>x[0]===gk)[2],inG=cards.filter(g);
@@ -463,7 +471,7 @@ mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.hidden=true;mb.setA
   $('nnext').innerHTML='<div class="relative overflow-hidden bg-pine text-white rounded-[28px] p-6 sm:p-8 flex flex-col sm:flex-row gap-6" style="box-shadow:var(--sh-3)">'
    +'<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full" style="background:radial-gradient(circle,rgba(127,174,69,.35),transparent 70%)" aria-hidden="true"></div>'
    +'<div class="relative shrink-0 bg-kingfisher rounded-2xl px-5 py-4 text-center self-start"><span class="block text-[12px] font-bold uppercase">'+JO[d0.getDay()]+'</span><b class="block font-head font-black text-[48px] leading-none">'+d0.getDate()+'</b><span class="block text-[12px] font-bold uppercase">'+MO[d0.getMonth()]+' '+d0.getFullYear()+'</span></div>'
-   +'<div class="relative min-w-0"><span class="text-[12px] font-bold uppercase tracking-widest text-[#f6d98f]">Prochain rendez-vous · '+quand+'</span><h3 class="mt-2 !text-white text-[24px] sm:text-[28px]">'+esc(nx.t)+'</h3><p class="mt-2 text-[#dfe8d8]"><b>'+hr(nx)+'</b> · '+esc(nx.lieu)+'</p><p class="mt-1 text-[#a9c2ad] text-[15px]">'+esc(nx.x)+'</p>'
+   +'<div class="relative min-w-0"><span class="text-[12px] font-bold uppercase tracking-widest text-[#f6d98f]">Prochain rendez-vous · '+quand+(H(nx)?'<span class="hotpill">🔥 Actu chaude</span>':'')+'</span><h3 class="mt-2 !text-white text-[24px] sm:text-[28px]">'+esc(nx.t)+'</h3><p class="mt-2 text-[#dfe8d8]"><b>'+hr(nx)+'</b> · '+esc(nx.lieu)+'</p><p class="mt-1 text-[#a9c2ad] text-[15px]">'+esc(nx.x)+'</p>'
    +'<div class="mt-5 flex flex-wrap items-center gap-4"><button type="button" class="btn !bg-[#f6d98f] !text-pine !py-3 text-[15px]" id="nics">Ajouter à mon agenda</button><a class="lnk text-white font-bold border-b-2 border-kingfisher" href="'+esc(nx.url)+'" target="_blank" rel="noopener">Voir l\'annonce ↗</a></div></div></div>';
   $('nnext').hidden=false;
   $('nics').addEventListener('click',()=>{const[s,e]=span(nx),z=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
