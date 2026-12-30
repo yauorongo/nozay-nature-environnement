@@ -504,8 +504,14 @@ footer .wrap{text-align:center}footer p{margin-left:auto;margin-right:auto;max-w
 .hx-sheet{position:absolute;top:50%;left:50%;height:min(80cqh,100cqw);aspect-ratio:1448/2048;background:#fff;padding:6px;border-radius:6px;outline:none;
  box-shadow:0 2px 4px rgba(0,0,0,.18),0 18px 40px -10px rgba(0,0,0,.45),0 40px 80px -30px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .hx-sheet img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
-.hx-sheet.back{transform:translate(-36%,-52%) rotate(6deg)}.hx-sheet.front{transform:translate(-64%,-48%) rotate(-3deg)}
-.hx-sheet.back:hover{transform:translate(-33%,-55%) rotate(7deg)}.hx-sheet.front:hover{transform:translate(-66%,-51%) rotate(-4deg)}
+.hx-sheet.back{transform:translate(-24%,-53%) rotate(8deg)}.hx-sheet.front{transform:translate(-76%,-51%) rotate(-7deg)}
+.hx-sheet.back:hover{transform:translate(-14%,-56%) rotate(10deg)}.hx-sheet.front:hover{transform:translate(-86%,-54%) rotate(-9deg)}
+.hx-sheet.event{transform:translate(-50%,-50%) rotate(-1.5deg);height:min(74cqh,96cqw)}
+.hx-sheet.event:hover{transform:translate(-50%,-53%) rotate(-.5deg) scale(1.015)}
+.hx-date{position:absolute;top:47%;right:-50px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#c8641e;color:#fff;font:800 22px/1 Nunito,sans-serif;text-align:center;transform:rotate(10deg);
+ box-shadow:0 0 0 4px #fff,0 10px 24px -6px rgba(120,45,5,.55),0 3px 6px rgba(0,0,0,.2)}
+.hx-date small{display:block;margin-top:3px;font:700 10.5px/1.15 "Nunito Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:560px){.hx-date{width:64px;height:64px;font-size:17px;right:-30px}.hx-date small{font-size:9px}}
 .hx-sheet:active{opacity:.85}.hx-sheet:focus-visible{outline:3px solid #e3ad3c;outline-offset:4px}
 @media(max-width:900px){.hx-media.hx-tracts{aspect-ratio:auto;width:100%;height:min(118vw,560px)}}
 @media(prefers-reduced-motion:reduce){.hx-sheet{transition:none}}
@@ -921,7 +927,8 @@ h1,h2,h3{font-weight:900;color:#1f4d2b}.d4hero h1,.d4hero h2{color:inherit}
 <div class="hx-glow" aria-hidden="true"></div>
 <a class="hx-sheet back" href="brand_assets/tracts/tract-data4-garanties.jpg" target="_blank" rel="noopener" aria-label="Lire notre tract : nos demandes de garanties (image, nouvel onglet)"><img src="brand_assets/tracts/tract-data4-garanties.jpg" alt="" width="1448" height="2048"></a>
 <a class="hx-sheet front" href="brand_assets/tracts/tract-data4-impacts.jpg" target="_blank" rel="noopener" aria-label="Lire notre tract : data centers DATA4 à Nozay, quels impacts ? (image, nouvel onglet)"><img src="brand_assets/tracts/tract-data4-impacts.jpg" alt="Tract de Nozay Nature Environnement : Data centers DATA4 à Nozay, quels impacts sur notre santé, notre environnement et notre cadre de vie ?" width="1448" height="2048"></a>
-<div class="hx-cap"><span>Nos tracts · cliquez pour les lire en grand</span></div>
+<a class="hx-sheet event" href="brand_assets/tracts/tract-stop-mega-dc-6janv.pdf" target="_blank" rel="noopener" aria-label="Lire le tract : Stop méga data centers, mobilisation le 6 janvier de 12 h à 14 h devant la préfecture de l'Essonne à Évry-Courcouronnes (PDF, nouvel onglet)"><span class="hx-date" aria-hidden="true">6 janv.<small>12h–14h</small></span><img src="brand_assets/tracts/tract-stop-mega-dc-6janv.jpg" alt="Tract Stop méga data centers : mobilisation le 6 janvier de 12 h à 14 h devant la préfecture de l'Essonne, boulevard de France à Évry-Courcouronnes" width="1448" height="2055"></a>
+<div class="hx-cap"><span>Mobilisation le 6 janvier devant la préfecture · cliquez sur les tracts pour les lire en grand</span></div>
 </div>
 </section>
 
